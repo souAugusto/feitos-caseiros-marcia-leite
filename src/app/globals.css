@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito/wght.css";
+@import "@fontsource/dancing-script/600.css";
+@import "@fontsource/dancing-script/700.css";
+
+@theme {
+  --color-rosa: #d6336c;
+  --color-rosa-escuro: #a61e4d;
+  --color-rosa-claro: #fce4ec;
+  --color-rosa-50: #fff4f8;
+  --color-creme: #fffaf5;
+  --color-chocolate: #5b3a29;
+  --color-chocolate-claro: #8a6553;
+  --color-whats: #25d366;
+  --color-whats-escuro: #128c4b;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --shadow-doce: 0 10px 30px -12px rgb(166 30 77 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-creme text-chocolate antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-rosa;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition
+    active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-whats {
+  @apply btn bg-whats text-white shadow-lg shadow-whats/30 hover:bg-whats-escuro;
+}
+
+@utility btn-rosa {
+  @apply btn bg-rosa text-white shadow-doce hover:bg-rosa-escuro;
+}
+
+@utility btn-outline {
+  @apply btn border-2 border-rosa/30 bg-white text-rosa-escuro hover:border-rosa hover:bg-rosa-50;
+}
+
+@utility titulo-script {
+  @apply font-script font-bold text-rosa leading-none;
+}
+
+@utility confeitos {
+  background-image: radial-gradient(circle at 1px 1px, rgb(214 51 108 / 0.14) 1.5px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@utility borda-renda {
+  --r: 10px;
+  -webkit-mask: radial-gradient(var(--r) at 50% var(--r), #000 99%, #0000 101%) 50% 0 / calc(2 * var(--r)) 100%;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-rosa/20 bg-white px-4 py-3 text-chocolate placeholder:text-chocolate-claro/60
+    focus:border-rosa focus:ring-2 focus:ring-rosa/20 focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-chocolate;
+}
