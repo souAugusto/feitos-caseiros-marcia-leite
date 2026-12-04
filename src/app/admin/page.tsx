@@ -141,7 +141,7 @@ function ProductList() {
                 )}
               </Link>
               <div className="min-w-0 flex-1">
-                <Link href={`/admin/produtos/${p.id}`} className="block truncate font-extrabold hover:text-rosa">
+                <Link href={`/admin/produtos/${p.id}`} className="line-clamp-2 block leading-snug font-extrabold hover:text-rosa">
                   {p.title}
                 </Link>
                 <p className="text-xs font-bold text-chocolate-claro">

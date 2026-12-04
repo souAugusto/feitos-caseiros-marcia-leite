@@ -70,8 +70,8 @@ export default async function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto h-[420px] w-full max-w-md sm:h-[480px]">
-            <figure className="absolute top-0 left-2 w-[58%] -rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
+          <div className="relative mx-auto h-[470px] w-full max-w-md sm:h-[540px]">
+            <figure className="absolute top-0 left-0 z-20 w-[52%] -rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
               <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                 <Image src="/fotos/bolo-aline.webp" alt="Bolo de aniversário rosa com borboletas" fill priority sizes="260px" className="object-cover" />
               </div>
@@ -79,7 +79,7 @@ export default async function Home() {
                 Bolos de aniversário
               </figcaption>
             </figure>
-            <figure className="absolute top-10 right-0 w-[52%] rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
+            <figure className="absolute top-8 right-0 z-20 w-[48%] rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
               <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                 <Image src="/fotos/torta-morango.webp" alt="Torta com morangos e bombons" fill priority sizes="240px" className="object-cover" />
               </div>
@@ -87,7 +87,7 @@ export default async function Home() {
                 Tortas
               </figcaption>
             </figure>
-            <figure className="absolute bottom-0 left-[22%] w-[52%] rotate-2 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
+            <figure className="absolute bottom-0 left-[24%] z-10 w-[54%] rotate-2 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
                 <Image src="/fotos/docinhos.webp" alt="Brigadeiros e beijinhos em forminhas" fill sizes="240px" className="object-cover" />
               </div>
@@ -95,7 +95,7 @@ export default async function Home() {
                 Docinhos
               </figcaption>
             </figure>
-            <span className="absolute -bottom-2 -left-2 grid h-20 w-20 place-items-center rounded-full bg-rosa text-center text-[11px] leading-tight font-black text-white uppercase shadow-doce">
+            <span className="absolute bottom-4 left-0 z-30 grid h-20 w-20 place-items-center rounded-full bg-rosa text-center text-[11px] leading-tight font-black text-white uppercase shadow-doce">
               Feito
               <br />à mão
             </span>
