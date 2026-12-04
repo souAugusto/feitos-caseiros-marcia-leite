@@ -20,7 +20,7 @@ Site da confeitaria caseira da Márcia Leite (Parobé/RS). Mostra bolos, tortas,
 1. No painel do Supabase, abra **SQL Editor**, cole todo o arquivo [`supabase/schema.sql`](supabase/schema.sql) e clique em **Run**. O script cria as tabelas, a segurança (RLS) e o bucket de fotos `product-images`. Pode ser executado de novo sem problema.
 2. Em **Authentication → Sign In / Providers → Email**, desative **Allow new users to sign up**. Assim ninguém consegue criar conta no painel.
 3. Em **Authentication → Users → Add user → Create new user**, crie o e-mail e a senha da Márcia. Marque **Auto Confirm User**.
-4. Em **Authentication → URL Configuration**, coloque a URL do site em **Site URL**. Isso é necessário para o link “Esqueci minha senha” funcionar.
+4. **Senha esquecida:** a agência redefine em **Authentication → Users → … → Send password recovery** ou define uma nova senha direto no dashboard. A Márcia pode trocar a própria senha em **Ajustes**.
 
 ## 2. Rodar localmente
 

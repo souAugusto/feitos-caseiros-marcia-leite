@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProducts, getSettings } from "@/lib/data";
 import { CatalogBrowser } from "@/components/CatalogBrowser";
+import { ProductCard } from "@/components/ProductCard";
 
 export const revalidate = 60;
 
@@ -23,7 +24,15 @@ export default async function CardapioPage() {
           pronta para o WhatsApp da Márcia.
         </p>
       </header>
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense
+        fallback={
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} whatsapp={settings.whatsapp} />
+            ))}
+          </div>
+        }
+      >
         <CatalogBrowser products={products} whatsapp={settings.whatsapp} />
       </Suspense>
     </div>

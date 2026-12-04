@@ -37,10 +37,13 @@ function ProductList() {
 
   async function patch(p: Product, changes: Partial<Product>) {
     setBusy(p.id);
-    const { error } = await createClient().from("products").update(changes).eq("id", p.id);
-    if (error) setError("Não foi possível salvar. Tente de novo.");
-    else setProducts((list) => list?.map((x) => (x.id === p.id ? { ...x, ...changes } : x)) ?? null);
+    const { data, error } = await createClient().from("products").update(changes).eq("id", p.id).select("id");
     setBusy(null);
+    if (error || !data?.length) {
+      setError(error ? "Não foi possível salvar. Tente de novo." : "Sua sessão expirou. Entre de novo.");
+      return;
+    }
+    setProducts((list) => list?.map((x) => (x.id === p.id ? { ...x, ...changes } : x)) ?? null);
     refreshSite(p.slug);
   }
 
@@ -66,9 +69,9 @@ function ProductList() {
     if (!window.confirm(`Excluir "${p.title}"? Essa ação não pode ser desfeita.`)) return;
     setBusy(p.id);
     const sb = createClient();
-    const { error } = await sb.from("products").delete().eq("id", p.id);
-    if (error) {
-      setError("Não foi possível excluir. Tente de novo.");
+    const { data, error } = await sb.from("products").delete().eq("id", p.id).select("id");
+    if (error || !data?.length) {
+      setError(error ? "Não foi possível excluir. Tente de novo." : "Sua sessão expirou. Entre de novo.");
       setBusy(null);
       return;
     }

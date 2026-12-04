@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,7 +53,7 @@ export default async function ProdutoPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
       <nav aria-label="Navegação" className="mb-6 text-sm font-bold text-chocolate-claro">
         <Link href="/" className="hover:text-rosa">Início</Link>
         <span className="mx-2">/</span>

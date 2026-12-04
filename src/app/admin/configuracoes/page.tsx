@@ -31,7 +31,7 @@ export default function ConfiguracoesPage() {
   }, []);
 
   const digits = normalizePhone(whatsapp);
-  const phoneValid = digits.length >= 12 && digits.length <= 13;
+  const phoneValid = digits.startsWith("55") && digits.length >= 12 && digits.length <= 13;
 
   async function save(e: React.FormEvent) {
     e.preventDefault();

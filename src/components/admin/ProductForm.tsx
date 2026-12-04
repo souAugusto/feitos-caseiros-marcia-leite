@@ -70,8 +70,9 @@ export function ProductForm({ product }: { product?: Product }) {
 
       let slug = product?.slug;
       if (product) {
-        const { error } = await sb.from("products").update(row).eq("id", product.id);
+        const { data, error } = await sb.from("products").update(row).eq("id", product.id).select("id");
         if (error) throw new Error("Não foi possível salvar as alterações.");
+        if (!data?.length) throw new Error("Sua sessão expirou. Entre de novo.");
         if (file && product.image_path) await sb.storage.from(BUCKET).remove([product.image_path]);
       } else {
         slug = uniqueSlug(row.title);

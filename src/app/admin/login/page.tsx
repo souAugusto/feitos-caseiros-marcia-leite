@@ -10,7 +10,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [resetSent, setResetSent] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,17 +25,6 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  async function forgot() {
-    if (!email.trim()) {
-      setError("Digite seu e-mail acima para receber o link de nova senha.");
-      return;
-    }
-    await createClient().auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/admin/configuracoes`,
-    });
-    setResetSent(true);
-    setError("");
-  }
 
   return (
     <div className="confeitos grid min-h-screen place-items-center px-4 py-10">
@@ -57,13 +45,10 @@ export default function LoginPage() {
           </div>
         </div>
         {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700">{error}</p>}
-        {resetSent && <p role="status" className="mt-4 rounded-xl bg-green-50 px-4 py-2.5 text-sm font-bold text-green-800">Enviamos um link para seu e-mail.</p>}
         <button type="submit" disabled={loading} className="btn-rosa mt-6 w-full py-3.5 text-lg">
           {loading ? "Entrando…" : "Entrar"}
         </button>
-        <button type="button" onClick={forgot} className="mt-4 w-full text-center text-sm font-bold text-chocolate-claro hover:text-rosa">
-          Esqueci minha senha
-        </button>
+        <p className="mt-4 text-center text-xs text-chocolate-claro">Esqueceu a senha? Fale com a agência para redefinir.</p>
       </form>
     </div>
   );

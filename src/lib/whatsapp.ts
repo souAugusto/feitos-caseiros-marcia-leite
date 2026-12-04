@@ -2,7 +2,7 @@ export const DEFAULT_WHATSAPP = "5551995845167";
 
 /** Mantém só dígitos e garante o DDI do Brasil (55). */
 export function normalizePhone(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
+  const digits = raw.replace(/\D/g, "").replace(/^0+/, "");
   if (digits.length === 10 || digits.length === 11) return `55${digits}`;
   return digits;
 }

@@ -96,6 +96,11 @@ drop policy if exists "admin envia fotos" on storage.objects;
 create policy "admin envia fotos" on storage.objects
   for insert to authenticated with check (bucket_id = 'product-images');
 
+-- remove() exige SELECT + DELETE para apagar de fato
+drop policy if exists "admin lê fotos" on storage.objects;
+create policy "admin lê fotos" on storage.objects
+  for select to authenticated using (bucket_id = 'product-images');
+
 drop policy if exists "admin altera fotos" on storage.objects;
 create policy "admin altera fotos" on storage.objects
   for update to authenticated using (bucket_id = 'product-images');

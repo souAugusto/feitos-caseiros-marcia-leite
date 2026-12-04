@@ -32,7 +32,7 @@ export async function compressImage(file: File, maxSize = 1600, quality = 0.82):
   if (!ctx) throw new Error(ERRO_FORMATO);
   ctx.drawImage(img, 0, 0, width, height);
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/webp", quality));
-  if (blob) return blob;
+  if (blob && blob.type === "image/webp") return blob;
   const jpeg = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
   if (!jpeg) throw new Error(ERRO_FORMATO);
   return jpeg;

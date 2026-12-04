@@ -27,3 +27,9 @@ describe("buildWhatsAppLink", () => {
     expect(url.searchParams.get("text")).toBe("Olá, Márcia! Vi seu site e gostaria de fazer uma encomenda.");
   });
 });
+
+describe("normalizePhone com zero de tronco", () => {
+  it("remove 0 inicial do DDD", () => {
+    expect(normalizePhone("0 51 99584-5167")).toBe("5551995845167");
+  });
+});
