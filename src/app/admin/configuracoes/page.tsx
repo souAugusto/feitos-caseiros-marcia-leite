@@ -71,52 +71,55 @@ export default function ConfiguracoesPage() {
 
   const note = (m: { ok: boolean; text: string } | null) =>
     m && (
-      <p role={m.ok ? "status" : "alert"} className={`rounded-xl px-4 py-3 text-sm font-bold ${m.ok ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>
+      <div role={m.ok ? "status" : "alert"} className={`alert ${m.ok ? "alert-success" : "alert-danger"} small fw-bold mb-0`}>
         {m.text}
-      </p>
+      </div>
     );
 
   return (
     <AdminShell title="Ajustes do site">
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <form onSubmit={save} className="space-y-5 rounded-3xl bg-white p-5 ring-1 ring-rosa/10 sm:p-7">
-          <div>
-            <label htmlFor="whatsapp" className="label">WhatsApp para encomendas *</label>
-            <input id="whatsapp" inputMode="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="input" placeholder="(51) 99584-5167" />
-            {whatsapp && (
-              <a href={buildWhatsAppLink(whatsapp, "Teste do site")} target="_blank" rel="noopener" className="mt-1.5 inline-block text-sm font-bold text-whats-escuro underline">
-                Testar link do WhatsApp ↗
-              </a>
-            )}
-          </div>
-          <div>
-            <label htmlFor="instagram" className="label">Instagram</label>
-            <input id="instagram" value={instagram} onChange={(e) => setInstagram(e.target.value)} className="input" placeholder="feitos_caseiros_marcia_leite" />
-          </div>
-          <div>
-            <label htmlFor="city" className="label">Cidade</label>
-            <input id="city" value={city} onChange={(e) => setCity(e.target.value)} className="input" placeholder="Parobé - RS" />
-          </div>
-          <div>
-            <label htmlFor="about" className="label">Texto “Sobre a Márcia”</label>
-            <textarea id="about" rows={6} value={about} onChange={(e) => setAbout(e.target.value)} className="input" placeholder="Conte um pouco da sua história…" />
-            <p className="mt-1 text-xs text-chocolate-claro">Se deixar vazio, o site mostra um texto padrão.</p>
-          </div>
-          {note(msg)}
-          <button type="submit" disabled={saving} className="btn-rosa w-full sm:w-auto sm:px-10">
-            {saving ? "Salvando…" : "Salvar ajustes"}
-          </button>
-        </form>
-
-        <form onSubmit={changePassword} className="h-fit space-y-4 rounded-3xl bg-white p-5 ring-1 ring-rosa/10 sm:p-7">
-          <h2 className="text-lg font-extrabold">🔒 Trocar senha</h2>
-          <div>
-            <label htmlFor="new-password" className="label">Nova senha</label>
-            <input id="new-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="input" />
-          </div>
-          {note(pwMsg)}
-          <button type="submit" className="btn-outline w-full">Trocar senha</button>
-        </form>
+      <div className="row g-4">
+        <div className="col-lg-8">
+          <form onSubmit={save} className="bg-white borda-rosa rounded-4 p-4 d-grid gap-4">
+            <div>
+              <label htmlFor="whatsapp" className="form-label">WhatsApp para encomendas *</label>
+              <input id="whatsapp" inputMode="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="form-control" placeholder="(51) 99584-5167" />
+              {whatsapp && (
+                <a href={buildWhatsAppLink(whatsapp, "Teste do site")} target="_blank" rel="noopener" className="d-inline-block small fw-bold mt-1" style={{ color: "var(--whats-escuro)" }}>
+                  Testar link do WhatsApp ↗
+                </a>
+              )}
+            </div>
+            <div>
+              <label htmlFor="instagram" className="form-label">Instagram</label>
+              <input id="instagram" value={instagram} onChange={(e) => setInstagram(e.target.value)} className="form-control" placeholder="feitos_caseiros_marcia_leite" />
+            </div>
+            <div>
+              <label htmlFor="city" className="form-label">Cidade</label>
+              <input id="city" value={city} onChange={(e) => setCity(e.target.value)} className="form-control" placeholder="Parobé - RS" />
+            </div>
+            <div>
+              <label htmlFor="about" className="form-label">Texto “Sobre a Márcia”</label>
+              <textarea id="about" rows={6} value={about} onChange={(e) => setAbout(e.target.value)} className="form-control" placeholder="Conte um pouco da sua história…" />
+              <div className="form-text">Se deixar vazio, o site mostra um texto padrão.</div>
+            </div>
+            {note(msg)}
+            <div>
+              <button type="submit" disabled={saving} className="btn btn-rosa px-5">{saving ? "Salvando…" : "Salvar ajustes"}</button>
+            </div>
+          </form>
+        </div>
+        <div className="col-lg-4">
+          <form onSubmit={changePassword} className="bg-white borda-rosa rounded-4 p-4 d-grid gap-3">
+            <h2 className="h5 fw-extra mb-0">🔒 Trocar senha</h2>
+            <div>
+              <label htmlFor="new-password" className="form-label">Nova senha</label>
+              <input id="new-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="form-control" />
+            </div>
+            {note(pwMsg)}
+            <button type="submit" className="btn btn-contorno w-100">Trocar senha</button>
+          </form>
+        </div>
       </div>
     </AdminShell>
   );

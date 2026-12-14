@@ -22,10 +22,10 @@ export default function EditarProdutoPage() {
 
   return (
     <AdminShell title="Editar produto">
-      {product === undefined && <p className="text-chocolate-claro">Carregando…</p>}
+      {product === undefined && <p className="text-suave">Carregando…</p>}
       {product === null && (
         <p>
-          Produto não encontrado. <Link href="/admin" className="font-bold text-rosa underline">Voltar</Link>
+          Produto não encontrado. <Link href="/admin" className="fw-bold">Voltar</Link>
         </p>
       )}
       {product && <ProductForm product={product} />}

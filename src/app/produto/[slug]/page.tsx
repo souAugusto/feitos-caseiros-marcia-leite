@@ -6,7 +6,7 @@ import { categoryLabel } from "@/lib/categories";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductGrid } from "@/components/ProductGrid";
 import { ProductImage } from "@/components/ProductImage";
 import { WhatsAppIcon } from "@/components/icons";
 
@@ -52,38 +52,40 @@ export default async function ProdutoPage({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="container py-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
-      <nav aria-label="Navegação" className="mb-6 text-sm font-bold text-chocolate-claro">
-        <Link href="/" className="hover:text-rosa">Início</Link>
-        <span className="mx-2">/</span>
-        <Link href={`/cardapio?categoria=${product.category}`} className="hover:text-rosa">
-          {categoryLabel(product.category)}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-chocolate">{product.title}</span>
+      <nav aria-label="breadcrumb" className="mb-4">
+        <ol className="breadcrumb small fw-bold">
+          <li className="breadcrumb-item"><Link href="/">Início</Link></li>
+          <li className="breadcrumb-item">
+            <Link href={`/cardapio?categoria=${product.category}`}>{categoryLabel(product.category)}</Link>
+          </li>
+          <li className="breadcrumb-item active" aria-current="page">{product.title}</li>
+        </ol>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-rosa-claro shadow-doce">
-          <ProductImage product={product} sizes="(min-width: 768px) 50vw, 100vw" priority />
+      <div className="row g-5">
+        <div className="col-md-6">
+          <div className="position-relative overflow-hidden rounded-4xl shadow-doce bg-rosa-claro" style={{ aspectRatio: "4/5" }}>
+            <ProductImage product={product} sizes="(min-width: 768px) 50vw, 100vw" priority />
+          </div>
         </div>
-        <div className="md:py-6">
-          <span className="rounded-full bg-rosa-claro px-3 py-1 text-xs font-extrabold text-rosa-escuro uppercase">
+        <div className="col-md-6 py-md-4">
+          <span className="badge rounded-pill bg-rosa-claro text-rosa-escuro text-uppercase px-3 py-2">
             {categoryLabel(product.category)}
           </span>
-          <h1 className="mt-4 text-4xl leading-tight font-black sm:text-5xl">{product.title}</h1>
-          <p className="mt-4 text-2xl font-black text-rosa">{product.price || "Sob encomenda"}</p>
+          <h1 className="display-5 mt-3">{product.title}</h1>
+          <p className="fs-3 fw-black text-rosa">{product.price || "Sob encomenda"}</p>
           {product.description && (
-            <p className="mt-6 text-lg leading-relaxed whitespace-pre-line text-chocolate-claro">{product.description}</p>
+            <p className="lead text-suave mt-4" style={{ whiteSpace: "pre-line" }}>{product.description}</p>
           )}
-          <a href={link} target="_blank" rel="noopener" className="btn-whats mt-8 w-full py-4 text-lg sm:w-auto sm:px-10">
-            <WhatsAppIcon className="h-6 w-6" /> Encomendar pelo WhatsApp
+          <a href={link} target="_blank" rel="noopener" className="btn btn-whats btn-lg mt-3 px-5">
+            <WhatsAppIcon size={24} /> Encomendar pelo WhatsApp
           </a>
-          <p className="mt-3 text-sm text-chocolate-claro">
+          <p className="small text-suave mt-3">
             A mensagem já vai com o nome do produto. Combine tamanho, sabor, data e retirada direto com a Márcia.
           </p>
-          <ul className="mt-8 grid gap-3 rounded-2xl bg-white p-5 text-sm ring-1 ring-rosa/10">
+          <ul className="list-unstyled bg-white borda-rosa rounded-4 p-4 small d-grid gap-2 mt-4">
             <li>💗 Receita caseira, feita à mão</li>
             <li>📅 Encomende com antecedência para garantir a data</li>
             <li>🎨 Tema, cores e tamanho podem ser personalizados</li>
@@ -92,13 +94,9 @@ export default async function ProdutoPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-20">
-          <h2 className="text-2xl font-black">Você também pode gostar</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} whatsapp={settings.whatsapp} />
-            ))}
-          </div>
+        <section className="mt-5 pt-4">
+          <h2 className="h3 mb-4">Você também pode gostar</h2>
+          <ProductGrid products={related} whatsapp={settings.whatsapp} />
         </section>
       )}
     </div>

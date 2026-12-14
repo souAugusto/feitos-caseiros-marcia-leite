@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen bg-rosa-50">{children}</div>;
+  return <div className="min-vh-100 bg-rosa-50">{children}</div>;
 }

@@ -2,7 +2,7 @@
 
 Site da confeitaria caseira da Márcia Leite (Parobé/RS). Mostra bolos, tortas, doces e salgados, e cada produto tem um botão que abre o WhatsApp com o nome do produto já escrito na mensagem. A Márcia cadastra os produtos sozinha no painel `/admin`.
 
-**Stack:** Next.js 15 (App Router) · Tailwind CSS 4 · Supabase (banco, login e fotos) · Vercel.
+**Stack:** Next.js 15 (App Router) · Bootstrap 5 · Supabase (banco, login e fotos) · Vercel.
 
 ## Funcionalidades
 

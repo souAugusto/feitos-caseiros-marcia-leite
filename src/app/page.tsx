@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
 import { getProducts, getSettings } from "@/lib/data";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductGrid } from "@/components/ProductGrid";
 import { HeartIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 
 export const revalidate = 60;
@@ -34,200 +34,173 @@ export default async function Home() {
   const [settings, featured, all] = await Promise.all([getSettings(), getProducts({ featured: true }), getProducts()]);
   const showcase = (featured.length ? featured : all).slice(0, 6);
   const whats = buildWhatsAppLink(settings.whatsapp);
+  const insta = settings.instagram.replace(/^@/, "");
 
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="confeitos absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-rosa-claro blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:pt-16 md:pb-24">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-rosa-escuro shadow-sm ring-1 ring-rosa/15">
-              <PinIcon className="h-4 w-4" /> Confeitaria caseira em {settings.city}
-            </p>
-            <h1 className="mt-6 text-4xl leading-[1.05] font-black tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
-              Feito em casa,
-              <span className="titulo-script mt-1 block text-6xl sm:text-7xl lg:text-8xl">com amor</span>
-              para a sua festa.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-chocolate-claro">
-              Bolos decorados, tortas, docinhos e salgados preparados à mão pela Márcia. Escolha no cardápio e encomende
-              direto pelo WhatsApp.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/cardapio" className="btn-rosa px-7 py-3.5 text-lg">
-                Ver cardápio
-              </Link>
-              <a href={whats} target="_blank" rel="noopener" className="btn-whats px-7 py-3.5 text-lg">
-                <WhatsAppIcon /> Fazer encomenda
-              </a>
+      <section className="position-relative overflow-hidden">
+        <div className="confeitos position-absolute top-0 start-0 w-100 h-100 opacity-75" aria-hidden="true" />
+        <div className="container position-relative py-5">
+          <div className="row align-items-center g-5 py-md-4">
+            <div className="col-md-6">
+              <p className="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-3 py-1 small fw-bold text-rosa-escuro borda-rosa shadow-sm">
+                <PinIcon size={16} /> Confeitaria caseira em {settings.city}
+              </p>
+              <h1 className="display-4 fw-black mt-3 lh-1">
+                Feito em casa,
+                <span className="titulo-script d-block my-2" style={{ fontSize: "1.45em" }}>com amor</span>
+                para a sua festa.
+              </h1>
+              <p className="lead text-suave mt-4" style={{ maxWidth: "32rem" }}>
+                Bolos decorados, tortas, docinhos e salgados preparados à mão pela Márcia. Escolha no cardápio e encomende
+                direto pelo WhatsApp.
+              </p>
+              <div className="d-flex flex-column flex-sm-row gap-3 mt-4">
+                <Link href="/cardapio" className="btn btn-rosa btn-lg">Ver cardápio</Link>
+                <a href={whats} target="_blank" rel="noopener" className="btn btn-whats btn-lg">
+                  <WhatsAppIcon /> Fazer encomenda
+                </a>
+              </div>
+              <ul className="list-inline small fw-bold text-chocolate opacity-75 mt-4 mb-0">
+                <li className="list-inline-item me-3">🎂 Bolos personalizados</li>
+                <li className="list-inline-item me-3">🍓 Ingredientes frescos</li>
+                <li className="list-inline-item">💗 Receitas caseiras</li>
+              </ul>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-chocolate/80">
-              <li>🎂 Bolos personalizados</li>
-              <li>🍓 Ingredientes frescos</li>
-              <li>💗 Receitas caseiras</li>
-            </ul>
-          </div>
-
-          <div className="relative mx-auto h-[470px] w-full max-w-md sm:h-[540px]">
-            <figure className="absolute top-0 left-0 z-20 w-[52%] -rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
-                <Image src="/fotos/bolo-aline.webp" alt="Bolo de aniversário rosa com borboletas" fill priority sizes="260px" className="object-cover" />
+            <div className="col-md-6">
+              <div className="hero-collage">
+                <figure className="polaroid p1">
+                  <div className="ph" style={{ aspectRatio: "3/4" }}>
+                    <Image src="/fotos/bolo-aline.webp" alt="Bolo de aniversário rosa com borboletas" fill priority sizes="260px" className="cover" />
+                  </div>
+                  <figcaption>Bolos de aniversário</figcaption>
+                </figure>
+                <figure className="polaroid p2">
+                  <div className="ph" style={{ aspectRatio: "3/4" }}>
+                    <Image src="/fotos/torta-morango.webp" alt="Torta com morangos e bombons" fill priority sizes="240px" className="cover" />
+                  </div>
+                  <figcaption>Tortas</figcaption>
+                </figure>
+                <figure className="polaroid p3">
+                  <div className="ph" style={{ aspectRatio: "4/3" }}>
+                    <Image src="/fotos/docinhos.webp" alt="Brigadeiros e beijinhos em forminhas" fill sizes="240px" className="cover" />
+                  </div>
+                  <figcaption>Docinhos</figcaption>
+                </figure>
+                <span className="selo-mao">Feito<br />à mão</span>
               </div>
-              <figcaption className="absolute right-0 bottom-1.5 left-0 text-center font-script text-xl font-bold text-rosa">
-                Bolos de aniversário
-              </figcaption>
-            </figure>
-            <figure className="absolute top-8 right-0 z-20 w-[48%] rotate-6 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
-                <Image src="/fotos/torta-morango.webp" alt="Torta com morangos e bombons" fill priority sizes="240px" className="object-cover" />
-              </div>
-              <figcaption className="absolute right-0 bottom-1.5 left-0 text-center font-script text-xl font-bold text-rosa">
-                Tortas
-              </figcaption>
-            </figure>
-            <figure className="absolute bottom-0 left-[24%] z-10 w-[54%] rotate-2 rounded-2xl bg-white p-2.5 pb-9 shadow-doce">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                <Image src="/fotos/docinhos.webp" alt="Brigadeiros e beijinhos em forminhas" fill sizes="240px" className="object-cover" />
-              </div>
-              <figcaption className="absolute right-0 bottom-1.5 left-0 text-center font-script text-xl font-bold text-rosa">
-                Docinhos
-              </figcaption>
-            </figure>
-            <span className="absolute bottom-4 left-0 z-30 grid h-20 w-20 place-items-center rounded-full bg-rosa text-center text-[11px] leading-tight font-black text-white uppercase shadow-doce">
-              Feito
-              <br />à mão
-            </span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CATEGORIAS */}
-      <section id="categorias" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16">
-        <div className="text-center">
-          <p className="titulo-script text-4xl">O que eu faço</p>
-          <h2 className="mt-2 text-3xl font-black sm:text-4xl">Escolha por categoria</h2>
+      <section id="categorias" className="container py-5 scroll-mt">
+        <div className="text-center mb-5">
+          <p className="titulo-script fs-1 mb-1">O que eu faço</p>
+          <h2 className="display-6">Escolha por categoria</h2>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="row g-3 g-md-4">
           {CATEGORIES.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/cardapio?categoria=${c.slug}`}
-              className="group relative aspect-[3/4] overflow-hidden rounded-3xl shadow-sm ring-1 ring-rosa/10"
-            >
-              <Image
-                src={CATEGORY_COVERS[c.slug]}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                <p className="text-2xl font-black sm:text-3xl">
-                  <span aria-hidden="true">{c.emoji}</span> {c.label}
-                </p>
-                <p className="mt-1 hidden text-sm text-white/85 sm:block">{c.description}</p>
-                <p className="mt-2 text-sm font-extrabold text-rosa-claro">Ver opções →</p>
-              </div>
-            </Link>
+            <div key={c.slug} className="col-6 col-lg-3">
+              <Link href={`/cardapio?categoria=${c.slug}`} className="cat-card shadow-sm">
+                <Image src={CATEGORY_COVERS[c.slug]} alt="" fill sizes="(min-width: 992px) 25vw, 50vw" className="cover" />
+                <div className="txt">
+                  <p className="fs-3 fw-black mb-1"><span aria-hidden="true">{c.emoji}</span> {c.label}</p>
+                  <p className="small opacity-75 mb-1 d-none d-sm-block">{c.description}</p>
+                  <p className="small fw-extra mb-0" style={{ color: "var(--rosa-claro)" }}>Ver opções →</p>
+                </div>
+              </Link>
+            </div>
           ))}
         </div>
       </section>
 
       {/* DESTAQUES */}
       {showcase.length > 0 && (
-        <section className="bg-rosa-50 py-16">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <section className="bg-rosa-50 py-5">
+          <div className="container py-md-3">
+            <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-5">
               <div>
-                <p className="titulo-script text-4xl">Queridinhos</p>
-                <h2 className="mt-1 text-3xl font-black sm:text-4xl">Destaques do cardápio</h2>
+                <p className="titulo-script fs-1 mb-1">Queridinhos</p>
+                <h2 className="display-6 mb-0">Destaques do cardápio</h2>
               </div>
-              <Link href="/cardapio" className="btn-outline">
-                Ver cardápio completo →
-              </Link>
+              <Link href="/cardapio" className="btn btn-contorno">Ver cardápio completo →</Link>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {showcase.map((p) => (
-                <ProductCard key={p.id} product={p} whatsapp={settings.whatsapp} />
-              ))}
-            </div>
+            <ProductGrid products={showcase} whatsapp={settings.whatsapp} />
           </div>
         </section>
       )}
 
       {/* COMO ENCOMENDAR */}
-      <section id="como-encomendar" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20">
-        <div className="text-center">
-          <p className="titulo-script text-4xl">Simples assim</p>
-          <h2 className="mt-2 text-3xl font-black sm:text-4xl">Como encomendar</h2>
+      <section id="como-encomendar" className="container py-5 my-md-4 scroll-mt">
+        <div className="text-center mb-5">
+          <p className="titulo-script fs-1 mb-1">Simples assim</p>
+          <h2 className="display-6">Como encomendar</h2>
         </div>
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
+        <ol className="row g-5 g-md-4 list-unstyled mt-2">
           {STEPS.map((s) => (
-            <li key={s.n} className="relative rounded-3xl bg-white p-7 pt-10 shadow-sm ring-1 ring-rosa/10">
-              <span className="absolute -top-6 left-7 grid h-12 w-12 place-items-center rounded-full bg-rosa font-script text-3xl font-bold text-white shadow-doce">
-                {s.n}
-              </span>
-              <h3 className="text-xl font-extrabold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-chocolate-claro">{s.text}</p>
+            <li key={s.n} className="col-md-4">
+              <div className="passo">
+                <span className="num">{s.n}</span>
+                <h3 className="h5 fw-extra">{s.title}</h3>
+                <p className="text-suave mb-0">{s.text}</p>
+              </div>
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-center text-sm text-chocolate-claro">
+        <p className="text-center small text-suave mt-4">
           Dica: encomende com antecedência, principalmente bolos temáticos e quantidades para festa.
         </p>
       </section>
 
       {/* SOBRE */}
-      <section id="sobre" className="scroll-mt-24 bg-white py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
-          <div className="grid grid-cols-3 gap-3">
-            {GALLERY.map((g, i) => (
-              <div
-                key={g.src}
-                className={`relative aspect-[3/4] overflow-hidden rounded-2xl ring-1 ring-rosa/10 ${i % 2 ? "translate-y-6" : ""}`}
-              >
-                <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 16vw, 33vw" className="object-cover" />
+      <section id="sobre" className="bg-white py-5 scroll-mt">
+        <div className="container py-md-4">
+          <div className="row align-items-center g-5">
+            <div className="col-md-6">
+              <div className="galeria pb-4">
+                {GALLERY.map((g) => (
+                  <div key={g.src} className="g borda-rosa">
+                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 16vw, 33vw" className="cover" />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div>
-            <p className="titulo-script text-4xl">Prazer, Márcia!</p>
-            <h2 className="mt-2 text-3xl font-black sm:text-4xl">Confeiteira, boleira e empreendedora criativa</h2>
-            <p className="mt-6 text-lg leading-relaxed whitespace-pre-line text-chocolate-claro">{settings.about}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={whats} target="_blank" rel="noopener" className="btn-whats">
-                <WhatsAppIcon /> Chama no WhatsApp
-              </a>
-              {settings.instagram && (
-                <a
-                  href={`https://instagram.com/${settings.instagram.replace(/^@/, "")}`}
-                  target="_blank"
-                  rel="noopener"
-                  className="btn-outline"
-                >
-                  <InstagramIcon /> Ver mais no Instagram
+            </div>
+            <div className="col-md-6">
+              <p className="titulo-script fs-1 mb-1">Prazer, Márcia!</p>
+              <h2 className="display-6">Confeiteira, boleira e empreendedora criativa</h2>
+              <p className="lead text-suave mt-4" style={{ whiteSpace: "pre-line" }}>{settings.about}</p>
+              <div className="d-flex flex-column flex-sm-row gap-3 mt-4">
+                <a href={whats} target="_blank" rel="noopener" className="btn btn-whats">
+                  <WhatsAppIcon /> Chama no WhatsApp
                 </a>
-              )}
+                {insta && (
+                  <a href={`https://instagram.com/${insta}`} target="_blank" rel="noopener" className="btn btn-contorno">
+                    <InstagramIcon /> Ver mais no Instagram
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA FINAL */}
-      <section className="mx-auto max-w-6xl px-4 pt-20">
-        <div className="relative overflow-hidden rounded-[2rem] bg-rosa px-6 py-14 text-center text-white shadow-doce sm:px-12">
-          <div className="confeitos absolute inset-0 opacity-30 invert" aria-hidden="true" />
-          <HeartIcon className="relative mx-auto h-10 w-10 text-rosa-claro" />
-          <h2 className="relative mt-4 text-3xl font-black sm:text-4xl">Tem festa chegando?</h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-lg text-white/90">
-            Me conta a data e o que você está imaginando. A gente monta junto o bolo, os doces e os salgados.
-          </p>
-          <a href={whats} target="_blank" rel="noopener" className="btn relative mt-8 bg-white px-8 py-4 text-lg text-rosa-escuro hover:bg-rosa-50">
-            <WhatsAppIcon className="h-6 w-6 text-whats" /> Pedir orçamento
-          </a>
+      <section className="container pt-5">
+        <div className="cta-final shadow-doce text-center px-4 py-5">
+          <div className="confeitos position-absolute top-0 start-0 w-100 h-100 opacity-25" style={{ filter: "invert(1)" }} aria-hidden="true" />
+          <div className="position-relative py-md-3">
+            <HeartIcon size={40} style={{ color: "var(--rosa-claro)" }} />
+            <h2 className="display-6 mt-3">Tem festa chegando?</h2>
+            <p className="lead opacity-75 mx-auto" style={{ maxWidth: "34rem" }}>
+              Me conta a data e o que você está imaginando. A gente monta junto o bolo, os doces e os salgados.
+            </p>
+            <a href={whats} target="_blank" rel="noopener" className="btn btn-lg btn-light text-rosa-escuro mt-3">
+              <WhatsAppIcon size={24} className="text-success" /> Pedir orçamento
+            </a>
+          </div>
         </div>
       </section>
     </>

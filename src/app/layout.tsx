@@ -1,5 +1,6 @@
 import { toJsonLd } from "@/lib/jsonld";
 import type { Metadata, Viewport } from "next";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import { getSettings } from "@/lib/data";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen">
+      <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
         <SiteChrome settings={settings} whatsappLink={buildWhatsAppLink(settings.whatsapp)}>
           {children}

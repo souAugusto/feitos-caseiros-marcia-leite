@@ -36,11 +36,11 @@ export function LogoBadge({ size = 56, className = "" }: { size?: number; classN
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="d-flex align-items-center gap-2">
       <LogoBadge size={compact ? 44 : 52} />
-      <span className="leading-tight">
-        <span className="block font-script text-2xl font-bold text-rosa">Feitos Caseiros</span>
-        <span className="block text-[11px] font-extrabold tracking-[0.18em] text-rosa-escuro uppercase">
+      <span className="lh-sm">
+        <span className="d-block font-script fs-4 text-rosa">Feitos Caseiros</span>
+        <span className="d-block fw-extra tracking text-rosa-escuro" style={{ fontSize: 11 }}>
           da Márcia Leite
         </span>
       </span>

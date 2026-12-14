@@ -92,34 +92,34 @@ export function ProductForm({ product }: { product?: Product }) {
 
   const err = (k: keyof typeof errors) =>
     errors[k] ? (
-      <p className="mt-1.5 text-sm font-bold text-red-700" role="alert">
+      <div className="small fw-bold text-danger mt-1" role="alert">
         {errors[k]}
-      </p>
+      </div>
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6 md:grid-cols-[320px_1fr]" noValidate>
-      <div>
-        <span className="label">Foto</span>
-        <label className="group relative grid aspect-[4/5] cursor-pointer place-items-center overflow-hidden rounded-3xl border-2 border-dashed border-rosa/30 bg-white text-center transition hover:border-rosa">
+    <form onSubmit={onSubmit} noValidate className="row g-4">
+      <div className="col-md-4">
+        <span className="form-label d-block">Foto</span>
+        <label className="foto-upload">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="Prévia da foto" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={preview} alt="Prévia da foto" className="position-absolute top-0 start-0 w-100 h-100 cover" />
           ) : (
-            <span className="px-6 text-chocolate-claro">
-              <span className="block text-5xl" aria-hidden="true">📷</span>
-              <span className="mt-3 block font-bold">Toque para escolher ou tirar uma foto</span>
+            <span className="px-4 text-suave">
+              <span className="d-block display-5" aria-hidden="true">📷</span>
+              <span className="d-block fw-bold mt-2">Toque para escolher ou tirar uma foto</span>
             </span>
           )}
           {preview && (
-            <span className="absolute inset-x-3 bottom-3 rounded-full bg-white/90 py-2 text-sm font-bold text-rosa-escuro backdrop-blur">
+            <span className="position-absolute bottom-0 start-0 end-0 m-3 bg-white rounded-pill py-2 small fw-bold text-rosa-escuro">
               Trocar foto
             </span>
           )}
           <input
             type="file"
             accept="image/*"
-            className="sr-only"
+            className="visually-hidden"
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) {
@@ -130,83 +130,74 @@ export function ProductForm({ product }: { product?: Product }) {
           />
         </label>
         {err("image")}
-        <p className="mt-2 text-xs text-chocolate-claro">Dica: foto com boa luz, de preferência de dia, perto da janela.</p>
+        <p className="small text-suave mt-2">Dica: foto com boa luz, de preferência de dia, perto da janela.</p>
       </div>
 
-      <div className="space-y-5 rounded-3xl bg-white p-5 ring-1 ring-rosa/10 sm:p-7">
-        <div>
-          <label htmlFor="title" className="label">Nome do produto *</label>
-          <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} className="input" placeholder="Ex.: Bolo de Morango com Chantilly" maxLength={120} />
-          {err("title")}
-        </div>
-
-        <fieldset>
-          <legend className="label">Categoria *</legend>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {CATEGORIES.map((c) => (
-              <label
-                key={c.slug}
-                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-3 font-bold transition ${
-                  category === c.slug ? "border-rosa bg-rosa-50 text-rosa-escuro" : "border-rosa/15 hover:border-rosa/40"
-                }`}
-              >
-                <input type="radio" name="category" value={c.slug} checked={category === c.slug} onChange={() => setCategory(c.slug)} className="sr-only" />
-                <span aria-hidden="true">{c.emoji}</span> {c.label}
-              </label>
-            ))}
+      <div className="col-md-8">
+        <div className="bg-white borda-rosa rounded-4 p-4 d-grid gap-4">
+          <div>
+            <label htmlFor="title" className="form-label">Nome do produto *</label>
+            <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} className="form-control" placeholder="Ex.: Bolo de Morango com Chantilly" maxLength={120} />
+            {err("title")}
           </div>
-          {err("category")}
-        </fieldset>
 
-        <div>
-          <label htmlFor="description" className="label">Descrição</label>
-          <textarea
-            id="description"
-            rows={5}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="input"
-            placeholder="Sabores, recheios, tamanhos, quantas pessoas serve…"
-            maxLength={2000}
-          />
-          <p className="mt-1 text-right text-xs text-chocolate-claro">{description.length}/2000</p>
-          {err("description")}
-        </div>
+          <fieldset>
+            <legend className="form-label fs-6">Categoria *</legend>
+            <div className="row g-2">
+              {CATEGORIES.map((c) => (
+                <div key={c.slug} className="col-6 col-sm-3">
+                  <label className={`opcao-cat ${category === c.slug ? "ativo" : ""}`}>
+                    <input type="radio" name="category" value={c.slug} checked={category === c.slug} onChange={() => setCategory(c.slug)} className="visually-hidden" />
+                    <span aria-hidden="true">{c.emoji}</span> {c.label}
+                  </label>
+                </div>
+              ))}
+            </div>
+            {err("category")}
+          </fieldset>
 
-        <div>
-          <label htmlFor="price" className="label">Preço (opcional)</label>
-          <input id="price" value={price} onChange={(e) => setPrice(e.target.value)} className="input" placeholder="Ex.: R$ 90,00 o kg · A partir de R$ 3,00 · deixe vazio = “Sob encomenda”" maxLength={60} />
-          {err("price")}
-        </div>
+          <div>
+            <label htmlFor="description" className="form-label">Descrição</label>
+            <textarea id="description" rows={5} value={description} onChange={(e) => setDescription(e.target.value)} className="form-control" placeholder="Sabores, recheios, tamanhos, quantas pessoas serve…" maxLength={2000} />
+            <div className="text-end small text-suave mt-1">{description.length}/2000</div>
+            {err("description")}
+          </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-rosa-50 px-4 py-3">
-            <span>
-              <span className="block font-bold">⭐ Destaque</span>
-              <span className="text-xs text-chocolate-claro">Aparece na página inicial</span>
-            </span>
-            <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="h-6 w-6 accent-rosa" />
-          </label>
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-rosa-50 px-4 py-3">
-            <span>
-              <span className="block font-bold">👁️ Visível no site</span>
-              <span className="text-xs text-chocolate-claro">Desmarque para esconder</span>
-            </span>
-            <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-6 w-6 accent-rosa" />
-          </label>
-        </div>
+          <div>
+            <label htmlFor="price" className="form-label">Preço (opcional)</label>
+            <input id="price" value={price} onChange={(e) => setPrice(e.target.value)} className="form-control" placeholder="Ex.: R$ 90,00 o kg · vazio = “Sob encomenda”" maxLength={60} />
+            {err("price")}
+          </div>
 
-        {errors.form && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{errors.form}</p>
-        )}
+          <div className="row g-3">
+            <div className="col-sm-6">
+              <div className="form-check form-switch bg-rosa-50 rounded-4 p-3 ps-5 h-100">
+                <input id="featured" type="checkbox" role="switch" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="form-check-input" />
+                <label htmlFor="featured" className="form-check-label">
+                  <span className="d-block fw-bold">⭐ Destaque</span>
+                  <span className="small text-suave">Aparece na página inicial</span>
+                </label>
+              </div>
+            </div>
+            <div className="col-sm-6">
+              <div className="form-check form-switch bg-rosa-50 rounded-4 p-3 ps-5 h-100">
+                <input id="active" type="checkbox" role="switch" checked={active} onChange={(e) => setActive(e.target.checked)} className="form-check-input" />
+                <label htmlFor="active" className="form-check-label">
+                  <span className="d-block fw-bold">👁️ Visível no site</span>
+                  <span className="small text-suave">Desmarque para esconder</span>
+                </label>
+              </div>
+            </div>
+          </div>
 
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button type="button" onClick={() => router.push("/admin")} className="btn-outline" disabled={saving}>
-            Cancelar
-          </button>
-          <button type="submit" className="btn-rosa px-8" disabled={saving}>
-            {saving ? "Salvando…" : product ? "Salvar alterações" : "Cadastrar produto"}
-          </button>
+          {errors.form && <div role="alert" className="alert alert-danger small fw-bold mb-0">{errors.form}</div>}
+
+          <div className="d-flex flex-column-reverse flex-sm-row justify-content-end gap-3">
+            <button type="button" onClick={() => router.push("/admin")} className="btn btn-contorno" disabled={saving}>Cancelar</button>
+            <button type="submit" className="btn btn-rosa px-5" disabled={saving}>
+              {saving ? "Salvando…" : product ? "Salvar alterações" : "Cadastrar produto"}
+            </button>
+          </div>
         </div>
       </div>
     </form>

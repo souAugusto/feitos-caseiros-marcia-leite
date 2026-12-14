@@ -19,7 +19,7 @@ export function SiteChrome({
   if (pathname.startsWith("/admin")) return <>{children}</>;
   return (
     <>
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+      <a href="#conteudo" className="visually-hidden-focusable position-fixed top-0 start-0 m-2 btn btn-contorno" style={{ zIndex: 1100 }}>
         Pular para o conteúdo
       </a>
       <Header whatsappLink={whatsappLink} />

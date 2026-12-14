@@ -21,53 +21,38 @@ export function AdminShell({ title, action, children }: { title: string; action?
   }
 
   return (
-    <div className="pb-24 md:pb-10">
-      <header className="sticky top-0 z-30 border-b border-rosa/10 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/admin" className="flex items-center gap-2">
+    <div className="admin-wrap">
+      <header className="sticky-top bg-white border-bottom">
+        <div className="container d-flex align-items-center justify-content-between gap-3 py-2" style={{ maxWidth: 1000 }}>
+          <Link href="/admin" className="d-flex align-items-center gap-2 text-decoration-none">
             <LogoBadge size={38} />
-            <span className="font-script text-2xl font-bold text-rosa">Painel da Márcia</span>
+            <span className="font-script fs-4 text-rosa">Painel da Márcia</span>
           </Link>
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Painel">
+          <nav className="d-none d-md-flex align-items-center gap-1" aria-label="Painel">
             {LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`rounded-full px-4 py-2 text-sm font-bold ${pathname === l.href ? "bg-rosa text-white" : "hover:bg-rosa-50"}`}
-              >
+              <Link key={l.href} href={l.href} className={`btn btn-sm ${pathname === l.href ? "btn-rosa" : "btn-link text-chocolate text-decoration-none"}`}>
                 {l.label}
               </Link>
             ))}
-            <Link href="/" target="_blank" className="rounded-full px-4 py-2 text-sm font-bold hover:bg-rosa-50">
-              Ver site ↗
-            </Link>
-            <button type="button" onClick={logout} className="rounded-full px-4 py-2 text-sm font-bold text-chocolate-claro hover:bg-rosa-50">
-              Sair
-            </button>
+            <Link href="/" target="_blank" className="btn btn-sm btn-link text-chocolate text-decoration-none">Ver site ↗</Link>
+            <button type="button" onClick={logout} className="btn btn-sm btn-link text-suave text-decoration-none">Sair</button>
           </nav>
-          <button type="button" onClick={logout} className="rounded-full px-3 py-2 text-sm font-bold text-chocolate-claro md:hidden">
-            Sair
-          </button>
+          <button type="button" onClick={logout} className="btn btn-sm btn-link text-suave text-decoration-none d-md-none">Sair</button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-black sm:text-3xl">{title}</h1>
+      <main className="container py-4" style={{ maxWidth: 1000, paddingBottom: "6rem" }}>
+        <div className="d-flex align-items-center justify-content-between gap-3 mb-4">
+          <h1 className="h3 mb-0">{title}</h1>
           {action}
         </div>
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-rosa/10 bg-white md:hidden" aria-label="Painel">
+      <nav className="admin-bottom-nav d-flex d-md-none" aria-label="Painel">
         {[...LINKS, { href: "/", label: "Site", icon: "🌐" }].map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            target={l.href === "/" ? "_blank" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2.5 text-xs font-bold ${pathname === l.href ? "text-rosa" : "text-chocolate-claro"}`}
-          >
-            <span className="text-xl" aria-hidden="true">{l.icon}</span>
+          <Link key={l.href} href={l.href} target={l.href === "/" ? "_blank" : undefined} className={pathname === l.href ? "ativo" : ""}>
+            <span className="d-block fs-5" aria-hidden="true">{l.icon}</span>
             {l.label}
           </Link>
         ))}

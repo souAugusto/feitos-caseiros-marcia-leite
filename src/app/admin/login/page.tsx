@@ -27,28 +27,26 @@ export default function LoginPage() {
 
 
   return (
-    <div className="confeitos grid min-h-screen place-items-center px-4 py-10">
-      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-[2rem] bg-white p-8 shadow-doce ring-1 ring-rosa/10">
+    <div className="confeitos min-vh-100 d-flex align-items-center justify-content-center px-3 py-5">
+      <form onSubmit={onSubmit} className="bg-white rounded-4xl shadow-doce borda-rosa p-4 p-sm-5 w-100" style={{ maxWidth: 400 }}>
         <div className="text-center">
-          <LogoBadge size={84} className="mx-auto" />
-          <h1 className="mt-4 font-script text-4xl font-bold text-rosa">Olá, Márcia!</h1>
-          <p className="mt-1 text-sm text-chocolate-claro">Entre para cuidar do seu cardápio.</p>
+          <LogoBadge size={84} className="mx-auto d-block" />
+          <h1 className="font-script display-6 text-rosa mt-3 mb-1">Olá, Márcia!</h1>
+          <p className="small text-suave">Entre para cuidar do seu cardápio.</p>
         </div>
-        <div className="mt-8 space-y-4">
-          <div>
-            <label htmlFor="email" className="label">E-mail</label>
-            <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
-          </div>
-          <div>
-            <label htmlFor="password" className="label">Senha</label>
-            <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="input" />
-          </div>
+        <div className="mt-4">
+          <label htmlFor="email" className="form-label">E-mail</label>
+          <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="form-control" />
         </div>
-        {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700">{error}</p>}
-        <button type="submit" disabled={loading} className="btn-rosa mt-6 w-full py-3.5 text-lg">
+        <div className="mt-3">
+          <label htmlFor="password" className="form-label">Senha</label>
+          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="form-control" />
+        </div>
+        {error && <div role="alert" className="alert alert-danger small fw-bold mt-3 mb-0 py-2">{error}</div>}
+        <button type="submit" disabled={loading} className="btn btn-rosa btn-lg w-100 mt-4">
           {loading ? "Entrando…" : "Entrar"}
         </button>
-        <p className="mt-4 text-center text-xs text-chocolate-claro">Esqueceu a senha? Fale com a agência para redefinir.</p>
+        <p className="mt-3 mb-0 text-center small text-suave">Esqueceu a senha? Fale com a agência para redefinir.</p>
       </form>
     </div>
   );
